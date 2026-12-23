@@ -18,11 +18,11 @@ import net.minecraft.world.item.ItemStack;
 public class GrindstoneMenuTopInputSlotMixin extends Slot {
 	@Unique @Final private GrindstoneMenu grindstoneMenu;
 
-	public GrindstoneMenuTopInputSlotMixin(Container inventory, int index, int x, int y) { super(inventory, index, x, y); }
+	public GrindstoneMenuTopInputSlotMixin(Container inventory, int index, int x, int y, Slot.Section section) { super(inventory, index, x, y, section); }
 
 	// Cache grindstone parent
 	@Inject(method = "<init>", at = @At("TAIL"))
-	private void init(GrindstoneMenu grindstoneMenu, Container inventory, int i, int j, int k, CallbackInfo ci) {
+	private void init(GrindstoneMenu grindstoneMenu, Container inventory, int i, int j, int k, Slot.Section section, CallbackInfo ci) {
 		this.grindstoneMenu = grindstoneMenu;
 	}
 

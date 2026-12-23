@@ -19,8 +19,8 @@ public abstract class LocatorBarMixin implements ContextualBar {
     @Final
     private Minecraft minecraft;
 
-    @Inject(method = "extractRenderState",at = @At("RETURN"))
-    private void extractClientWaypoints(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
-        WaypointRenderer.render(this.minecraft, context, tickCounter, this.top(this.minecraft.getWindow()));
+    @Inject(method = "extractRenderState", at = @At("RETURN"))
+    private void extractClientWaypoints(GuiGraphicsExtractor context, CallbackInfo ci) {
+        WaypointRenderer.render(this.minecraft, context, this.minecraft.getDeltaTracker(), this.top(this.minecraft.getWindow()));
     }
 }
