@@ -5,6 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import com.fabien_gigante.explorer_locator_bar.network.ClientPlayerSpawnNetworking;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -20,7 +21,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ExplorerLocatorBar implements ClientModInitializer {
+public class ExplorerLocatorBarClient implements ClientModInitializer {
 	public static final String MOD_ID = "explorer_locator_bar";
 
 	public static final Logger LOGGER = LoggerFactory.getLogger("Explorer Locator Bar");
@@ -41,6 +42,7 @@ public class ExplorerLocatorBar implements ClientModInitializer {
 		LOGGER.info("Initializing Locator Lodestones");
 		ConfigManager.initConfig(this::reset);
 		waypointTracker.init();
+		ClientPlayerSpawnNetworking.init();
 		ClientTickEvents.END_CLIENT_TICK.register(this::tick);
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> this.reset());
 		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(

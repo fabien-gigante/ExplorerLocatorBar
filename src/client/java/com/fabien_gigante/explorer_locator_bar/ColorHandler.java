@@ -56,7 +56,7 @@ public class ColorHandler {
         if (string == null) return Optional.empty();
 
         if (string.length() < 2) {
-            ExplorerLocatorBar.LOGGER.error("String '{}' is not a valid formatting code!", string);
+            ExplorerLocatorBarClient.LOGGER.error("String '{}' is not a valid formatting code!", string);
         }
 
         ChatFormatting formatting = ChatFormatting.getByCode(string.charAt(1));
@@ -75,7 +75,7 @@ public class ColorHandler {
         try {
             return Optional.of(ARGB.color(255, Integer.parseInt(string, 1, 7, 16)));
         } catch (NullPointerException | IndexOutOfBoundsException | NumberFormatException e) {
-            ExplorerLocatorBar.LOGGER.error("String '{}' is not a valid hex code!", string, e);
+            ExplorerLocatorBarClient.LOGGER.error("String '{}' is not a valid hex code!", string, e);
             return Optional.empty();
         }
     }

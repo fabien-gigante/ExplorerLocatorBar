@@ -10,7 +10,8 @@
         "ExplorationMapFunctionMixin",
         "CompassItemMixin",
 		"GrindstoneMenuMixin",
-		"GrindstoneMenuTopInputSlotMixin"
+		"GrindstoneMenuTopInputSlotMixin",
+		"ServerPlayerMixin"
     ],
     "injectors": {
         "defaultRequire": 1

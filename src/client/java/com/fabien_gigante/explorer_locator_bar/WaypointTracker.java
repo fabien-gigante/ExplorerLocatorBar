@@ -50,8 +50,8 @@ public class WaypointTracker extends AbstractTracker {
         int dialResolution = ConfigManager.getConfig().dialResolution();
         for(int i = 0; i < dialResolution; i++) {
             int azimuth = i * 360 / dialResolution;
-            var style = azimuth % 90 == 0 ? ExplorerLocatorBar.COMPASS_CARDINAL_STYLE.get(azimuth / 90) :
-                        azimuth % 45 == 0 ? ExplorerLocatorBar.COMPASS_DIVISION_STYLE : ExplorerLocatorBar.COMPASS_DIVISION_SMALL_STYLE;
+            var style = azimuth % 90 == 0 ? ExplorerLocatorBarClient.COMPASS_CARDINAL_STYLE.get(azimuth / 90) :
+                        azimuth % 45 == 0 ? ExplorerLocatorBarClient.COMPASS_DIVISION_STYLE : ExplorerLocatorBarClient.COMPASS_DIVISION_SMALL_STYLE;
             COMPASS_DIAL_WAYPOINTS.add(new DialWaypoint("dial_" + azimuth, style, (float)(i * Math.TAU / dialResolution)));
         }
     }    
@@ -109,7 +109,7 @@ public class WaypointTracker extends AbstractTracker {
                 GlobalPos pos = lastDeathPos.get();
                 if (pos.dimension() == dimension && pos.pos() != null) {
                     Integer color = ColorHandler.getColor(stack).orElse(ConfigManager.getConfig().colors().recoveryColor().getColorWithAlpha());
-                    TrackedWaypoint waypoint = new NamedWaypoint("death_" + pos, ExplorerLocatorBar.DEATH_STYLE, color, pos.pos(), getText(stack));
+                    TrackedWaypoint waypoint = new NamedWaypoint("death_" + pos, ExplorerLocatorBarClient.DEATH_STYLE, color, pos.pos(), getText(stack));
                     waypoints.add(waypoint);
                 }
             }
@@ -121,17 +121,29 @@ public class WaypointTracker extends AbstractTracker {
             if (pos.dimension() == dimension && pos.pos() != null) {
                 Integer defaultColor = ConfigManager.getConfig().colors().lodestoneColor().getColorWithAlpha();
                 Integer color = ColorHandler.getColor(stack, defaultColor == null).orElse(defaultColor);
-                TrackedWaypoint waypoint = new NamedWaypoint("lodestone_" + pos + "_" + color, ExplorerLocatorBar.LODESTONE_STYLE, color, pos.pos(), getText(stack));
+                TrackedWaypoint waypoint = new NamedWaypoint("lodestone_" + pos + "_" + color, ExplorerLocatorBarClient.LODESTONE_STYLE, color, pos.pos(), getText(stack));
+                waypoints.add(waypoint);
+            }           
+        }
+
+        if (ConfigManager.getConfig().showWorldSpawn() && stack.is(Items.COMPASS) && trackerComponent == null) {
+            GlobalPos pos = world.getRespawnData().globalPos();
+            if (pos.dimension() == dimension && pos.pos() != null) {
+                Integer color = ConfigManager.getConfig().colors().worldSpawnColor().getColorWithAlpha();
+                TrackedWaypoint waypoint = new NamedWaypoint("world_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getText(stack));
                 waypoints.add(waypoint);
             }
         }
 
-        if (ConfigManager.getConfig().showSpawn() && stack.is(Items.COMPASS) && trackerComponent == null) {
-            GlobalPos pos = world.getRespawnData().globalPos();
-            if (pos.dimension() == dimension && pos.pos() != null) {
-                Integer color = ColorHandler.getColor(stack).orElse(ConfigManager.getConfig().colors().spawnColor().getColorWithAlpha());
-                TrackedWaypoint waypoint = new NamedWaypoint("spawn_" + pos, ExplorerLocatorBar.SPAWN_STYLE, color, pos.pos(), getText(stack));
-                waypoints.add(waypoint);
+        if (ConfigManager.getConfig().showPlayerSpawn() && stack.is(Items.COMPASS) && trackerComponent == null) {
+            Optional<GlobalPos> playerSpawn = ClientPlayerSpawnData.getPlayerSpawn();
+            if (playerSpawn.isPresent()) {
+                GlobalPos pos = playerSpawn.get();
+                if (pos.dimension() == dimension && pos.pos() != null) {
+                    Integer color = ConfigManager.getConfig().colors().playerSpawnColor().getColorWithAlpha();
+                    TrackedWaypoint waypoint = new NamedWaypoint("player_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getText(stack));
+                    waypoints.add(waypoint);
+                }
             }
         }
 

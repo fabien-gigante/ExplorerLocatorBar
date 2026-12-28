@@ -68,8 +68,8 @@ public class MapWaypointStyleAssets {
         assetManager.waypointStyles = new HashMap<>(assetManager.waypointStyles); // Make it mutable
         STYLES.clear();
         BuiltInRegistries.MAP_DECORATION_TYPE.listElements().forEach(type -> {
-            Identifier id = ExplorerLocatorBar.id(type.value().assetId().getPath());
-            ResourceKey<WaypointStyleAsset> style = ExplorerLocatorBar.style("map_" + id.getPath());
+            Identifier id = ExplorerLocatorBarClient.id(type.value().assetId().getPath());
+            ResourceKey<WaypointStyleAsset> style = ExplorerLocatorBarClient.style("map_" + id.getPath());
             STYLES.put(type, style);
             WaypointStyle asset = new WaypointStyle(NEAR_DISTANCE, FAR_DISTANCE,
                 List.of(id.withSuffix("_0"), id.withSuffix("_1")),

@@ -1,6 +1,6 @@
 package com.fabien_gigante.explorer_locator_bar.mixin;
 
-import com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBar;
+import com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBarClient;
 import com.fabien_gigante.explorer_locator_bar.config.Config;
 import com.fabien_gigante.explorer_locator_bar.config.ConfigManager;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,17 +15,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class InventoryMixin {
     @Inject(method = "setChanged", at = @At("RETURN"))
     private void updateWaypointsOnChanged(CallbackInfo ci) {
-        ExplorerLocatorBar.onInventoryChanged();
+        ExplorerLocatorBarClient.onInventoryChanged();
     }
 
     @Inject(method = "removeFromSelected", at = @At("RETURN"))
     private void updateWaypointsOnItemDrop(boolean entireStack, CallbackInfoReturnable<ItemStack> cir) {
-        ExplorerLocatorBar.onInventoryChanged();
+        ExplorerLocatorBarClient.onInventoryChanged();
     }
 
     @Inject(method = "setSelectedSlot", at = @At("RETURN"))
     private void updateWaypointsOnSelection(int slot, CallbackInfo ci) {
         if (ConfigManager.getConfig().holdingLocation() == Config.HoldingLocation.HANDS)
-            ExplorerLocatorBar.onInventoryChanged();
+            ExplorerLocatorBarClient.onInventoryChanged();
     }
 }

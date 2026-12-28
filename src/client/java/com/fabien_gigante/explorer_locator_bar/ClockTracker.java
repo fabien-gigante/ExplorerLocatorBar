@@ -22,7 +22,7 @@ public class ClockTracker extends AbstractTracker {
         if (client.level == null || client.player == null) return;
         boolean isNight = client.level.isDarkOutside();
         if (hasClock && isNight && !this.isNight) {
-            ExplorerLocatorBar.LOGGER.info("It's night time!");
+            ExplorerLocatorBarClient.LOGGER.info("It's night time!");
             client.player.makeSound(ConfigManager.getConfig().clockSound());
         }
         this.isNight = isNight;

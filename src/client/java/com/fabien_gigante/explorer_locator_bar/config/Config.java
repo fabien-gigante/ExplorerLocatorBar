@@ -7,17 +7,17 @@ import net.minecraft.sounds.SoundEvents;
 
 public record Config(
     boolean tabForcesLocatorBar, boolean tabShowsNames, HoldingLocation holdingLocation,
-    boolean showRecovery, boolean showSpawn, boolean showMaps, boolean holdingBundles, boolean showInSpectator,
+    boolean showRecovery, boolean showWorldSpawn, boolean showPlayerSpawn, boolean showMaps, boolean holdingBundles, boolean showInSpectator,
     int dialResolution, DistanceType showDistance, HoldingLocation clockLocation, SoundEvent clockSound,
     ColorSettings colors) {
 
     public static final Config DEFAULT = new Config(
         true, true, HoldingLocation.INVENTORY,
-        true, false, false, true, false,
+        true, false, true, false, true, false,
         0, DistanceType.EUCLIDEAN, HoldingLocation.NEVER, SoundEvents.NOTE_BLOCK_CHIME.value(),
         new ColorSettings(true,
             new ColorProvider(ColorProvider.RANDOM_COLOR), new ColorProvider(0xBCE0EB),
-            new ColorProvider(0x6BCF6D), new ColorProvider(0x879E7B))
+            new ColorProvider(0x6BCF6D), new ColorProvider(0x4A90D9), new ColorProvider(0x879E7B))
     );
 
     public static final Codec<Config> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -25,7 +25,8 @@ public record Config(
             Codec.BOOL.fieldOf("tab_shows_names").forGetter(Config::tabShowsNames),
             HoldingLocation.CODEC.fieldOf("holding_location").forGetter(Config::holdingLocation),
             Codec.BOOL.fieldOf("show_recovery_compasses").forGetter(Config::showRecovery),
-            Codec.BOOL.fieldOf("show_spawn").forGetter(Config::showSpawn),
+            Codec.BOOL.fieldOf("show_world_spawn").forGetter(Config::showWorldSpawn),
+            Codec.BOOL.optionalFieldOf("show_player_spawn", true).forGetter(Config::showPlayerSpawn),
             Codec.BOOL.fieldOf("show_maps").forGetter(Config::showMaps),
             Codec.BOOL.fieldOf("holding_bundles").forGetter(Config::holdingBundles),
             Codec.BOOL.fieldOf("show_in_spectator").forGetter(Config::showInSpectator),
@@ -56,14 +57,15 @@ public record Config(
 
     public record ColorSettings(
         boolean colorCustomization,
-        ColorProvider lodestoneColor, ColorProvider recoveryColor, 
-        ColorProvider spawnColor, ColorProvider dialColor) {
+        ColorProvider lodestoneColor, ColorProvider recoveryColor,
+        ColorProvider worldSpawnColor, ColorProvider playerSpawnColor, ColorProvider dialColor) {
 
         public static final Codec<ColorSettings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.BOOL.fieldOf("color_customization").forGetter(ColorSettings::colorCustomization),
             ColorProvider.CODEC.fieldOf("lodestone_color").forGetter(ColorSettings::lodestoneColor),
             ColorProvider.CODEC.fieldOf("recovery_color").forGetter(ColorSettings::recoveryColor),
-            ColorProvider.CODEC.fieldOf("spawn_color").forGetter(ColorSettings::spawnColor),
+            ColorProvider.CODEC.fieldOf("world_spawn_color").forGetter(ColorSettings::worldSpawnColor),
+            ColorProvider.CODEC.fieldOf("player_spawn_color").forGetter(ColorSettings::playerSpawnColor),
             ColorProvider.CODEC.fieldOf("dial_color").forGetter(ColorSettings::dialColor)
         ).apply(instance, ColorSettings::new));
     }

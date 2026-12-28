@@ -1,7 +1,7 @@
 package com.fabien_gigante.explorer_locator_bar.config;
 
 import com.mojang.serialization.Codec;
-import com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBar;
+import com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBarClient;
 
 import java.util.Optional;
 import net.minecraft.util.ARGB;
@@ -27,7 +27,7 @@ public record ColorProvider(int color) {
     public static ColorProvider parse(String color) {
         Optional<ColorProvider> result = validate(color);
         if (result.isEmpty())
-            ExplorerLocatorBar.LOGGER.error("Invalid config value '{}'", color);
+            ExplorerLocatorBarClient.LOGGER.error("Invalid config value '{}'", color);
         return result.orElse(new ColorProvider(RANDOM_COLOR));
     }
 

@@ -27,8 +27,11 @@
 	"icon": "assets/explorer_locator_bar/icon.png",
 	"environment": "*",
 	"entrypoints": {
+		"main": [
+			"com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBarServer"
+		],
 		"client": [
-			"com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBar"
+			"com.fabien_gigante.explorer_locator_bar.ExplorerLocatorBarClient"
 		],
 	    "modmenu": [
         	"com.fabien_gigante.explorer_locator_bar.config.ConfigMenu"

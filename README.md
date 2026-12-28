@@ -81,14 +81,16 @@ All features of this mod can be configured. The configuration file format is for
   "holding_bundles": true,
   "dial_resolution": 0,
   "show_recovery_compasses": true,
-  "show_spawn": false,
+  "show_world_spawn": false,
+  "show_player_spawn": true,
   "show_maps": false,
   "show_distance": "never",
   "show_in_spectator": false,
   "colors": {
     "lodestone_color": "random",
     "recovery_color": "bce0eb",
-    "spawn_color": "6bcf6d",
+    "world_spawn_color": "6bcf6d",
+    "player_spawn_color": "4a90d9",
     "dial_color": "879e7b",
     "color_customization": true
   },

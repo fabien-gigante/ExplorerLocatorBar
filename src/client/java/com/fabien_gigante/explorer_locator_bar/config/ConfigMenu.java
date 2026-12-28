@@ -37,7 +37,8 @@ public class ConfigMenu implements ModMenuApi {
         var dialResolution = addSlider("dial_resolution", cfg.dialResolution(),0,72, Config.DEFAULT.dialResolution());
         var showDistance = addSelector("show_distance", cfg.showDistance(), Config.DEFAULT.showDistance());
         var showRecovery = addToggle("show_recovery", cfg.showRecovery(), Config.DEFAULT.showRecovery());
-        var showSpawn = addToggle("show_spawn", cfg.showSpawn(), Config.DEFAULT.showSpawn());
+        var showWorldSpawn = addToggle("show_world_spawn", cfg.showWorldSpawn(), Config.DEFAULT.showWorldSpawn());
+        var showPlayerSpawn = addToggle("show_player_spawn", cfg.showPlayerSpawn(), Config.DEFAULT.showPlayerSpawn());
         var showMaps = addToggle("show_maps", cfg.showMaps(), Config.DEFAULT.showMaps());
         var showInSpectator = addToggle("show_in_spectator", cfg.showInSpectator(), Config.DEFAULT.showInSpectator());
         var holdingBundles = addToggle("holding_bundles", cfg.holdingBundles(), Config.DEFAULT.holdingBundles());
@@ -47,18 +48,20 @@ public class ConfigMenu implements ModMenuApi {
         var colorCustomization = addToggle("colors.enable_customization", cfg.colors().colorCustomization() ,Config.DEFAULT.colors().colorCustomization());
         var lodestoneColor = addColorOrRandom("colors.lodestone", cfg.colors().lodestoneColor(), Config.DEFAULT.colors().lodestoneColor());
         var recoveryColor = addColor("colors.recovery", cfg.colors().recoveryColor(), Config.DEFAULT.colors().recoveryColor());
-        var spawnColor = addColor("colors.spawn", cfg.colors().spawnColor(), Config.DEFAULT.colors().spawnColor());
+        var worldSpawnColor = addColor("colors.world_spawn", cfg.colors().worldSpawnColor(), Config.DEFAULT.colors().worldSpawnColor());
+        var playerSpawnColor = addColor("colors.player_spawn", cfg.colors().playerSpawnColor(), Config.DEFAULT.colors().playerSpawnColor());
         var dialColor = addColor("colors.dial", cfg.colors().dialColor(), Config.DEFAULT.colors().dialColor());
         // When "Save" is clicked
         builder.setSavingRunnable(() -> {
             ConfigManager.setConfig( new Config(
                 tabForcesLocatorBar.get(), tabShowsNames.get(), holdingLocation.get(), showRecovery.get(),
-                showSpawn.get(), showMaps.get(), holdingBundles.get(), showInSpectator.get(),
+                showWorldSpawn.get(), showPlayerSpawn.get(), showMaps.get(), holdingBundles.get(), showInSpectator.get(),
                 dialResolution.get(), showDistance.get(), clockLocation.get(), cfg.clockSound(),
                 new ColorSettings(
                     colorCustomization.get(),
                     new ColorProvider(lodestoneColor.get()), new ColorProvider(recoveryColor.get()),
-                    new ColorProvider(spawnColor.get()), new ColorProvider(dialColor.get())
+                    new ColorProvider(worldSpawnColor.get()), new ColorProvider(playerSpawnColor.get()),
+                    new ColorProvider(dialColor.get())
                 )
             ));
         });
