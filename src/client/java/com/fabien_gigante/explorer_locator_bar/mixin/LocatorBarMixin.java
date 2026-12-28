@@ -1,7 +1,6 @@
 package com.fabien_gigante.explorer_locator_bar.mixin;
 
 import com.fabien_gigante.explorer_locator_bar.WaypointRenderer;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
