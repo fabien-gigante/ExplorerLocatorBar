@@ -109,7 +109,7 @@ public class WaypointTracker extends AbstractTracker {
                 GlobalPos pos = lastDeathPos.get();
                 if (pos.dimension() == dimension && pos.pos() != null) {
                     Integer color = ColorHandler.getColor(stack).orElse(ConfigManager.getConfig().colors().recoveryColor().getColorWithAlpha());
-                    TrackedWaypoint waypoint = new NamedWaypoint("death_" + pos, ExplorerLocatorBarClient.DEATH_STYLE, color, pos.pos(), getText(stack));
+                    TrackedWaypoint waypoint = new NamedWaypoint("death_" + pos, ExplorerLocatorBarClient.DEATH_STYLE, color, pos.pos(), getWaypointName(stack));
                     waypoints.add(waypoint);
                 }
             }
@@ -121,7 +121,7 @@ public class WaypointTracker extends AbstractTracker {
             if (pos.dimension() == dimension && pos.pos() != null) {
                 Integer defaultColor = ConfigManager.getConfig().colors().lodestoneColor().getColorWithAlpha();
                 Integer color = ColorHandler.getColor(stack, defaultColor == null).orElse(defaultColor);
-                TrackedWaypoint waypoint = new NamedWaypoint("lodestone_" + pos + "_" + color, ExplorerLocatorBarClient.LODESTONE_STYLE, color, pos.pos(), getText(stack));
+                TrackedWaypoint waypoint = new NamedWaypoint("lodestone_" + pos + "_" + color, ExplorerLocatorBarClient.LODESTONE_STYLE, color, pos.pos(), getWaypointName(stack));
                 waypoints.add(waypoint);
             }           
         }
@@ -130,7 +130,7 @@ public class WaypointTracker extends AbstractTracker {
             GlobalPos pos = world.getRespawnData().globalPos();
             if (pos.dimension() == dimension && pos.pos() != null) {
                 Integer color = ConfigManager.getConfig().colors().worldSpawnColor().getColorWithAlpha();
-                TrackedWaypoint waypoint = new NamedWaypoint("world_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getText(stack));
+                TrackedWaypoint waypoint = new NamedWaypoint("world_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getWaypointName(stack));
                 waypoints.add(waypoint);
             }
         }
@@ -141,7 +141,7 @@ public class WaypointTracker extends AbstractTracker {
                 GlobalPos pos = playerSpawn.get();
                 if (pos.dimension() == dimension && pos.pos() != null) {
                     Integer color = ConfigManager.getConfig().colors().playerSpawnColor().getColorWithAlpha();
-                    TrackedWaypoint waypoint = new NamedWaypoint("player_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getText(stack));
+                    TrackedWaypoint waypoint = new NamedWaypoint("player_spawn_" + pos, ExplorerLocatorBarClient.SPAWN_STYLE, color, pos.pos(), getWaypointName(stack));
                     waypoints.add(waypoint);
                 }
             }
@@ -155,7 +155,7 @@ public class WaypointTracker extends AbstractTracker {
                     Optional<ResourceKey<Level>> mapDimension = (Object)deco instanceof IMapDecorationsEntryExt ext ? ext.getDimension() : Optional.empty();
                     if (mapDimension.orElse(Level.OVERWORLD) == dimension) {
                         Optional<Component> name = (Object)deco instanceof IMapDecorationsEntryExt ext ? ext.getName() : Optional.empty();
-                        if (name.isEmpty()) name = getText(stack);
+                        if (name.isEmpty()) name = getWaypointName(stack);
                         TrackedWaypoint waypoint = new MapWaypoint("map_" + mapIdComponent.id() + "_" + key, deco, name);
                         waypoints.add(waypoint);
                     }
@@ -166,11 +166,7 @@ public class WaypointTracker extends AbstractTracker {
         return waypoints;
     }
 
-    private static Optional<Component> getText(ItemStack stack) {
-        Component text = stack.get(DataComponents.CUSTOM_NAME);
-        if (text == null) {
-            text = stack.get(DataComponents.ITEM_NAME);
-        }
-        return ColorHandler.removeColorCode(text);
+    private static Optional<Component> getWaypointName(ItemStack stack) {
+        return ColorHandler.removeColorCode(stack.getHoverName());
     }
 }

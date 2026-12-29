@@ -23,7 +23,6 @@ import org.slf4j.LoggerFactory;
 
 public class ExplorerLocatorBarClient implements ClientModInitializer {
 	public static final String MOD_ID = "explorer_locator_bar";
-
 	public static final Logger LOGGER = LoggerFactory.getLogger("Explorer Locator Bar");
 
 	public static final ResourceKey<WaypointStyleAsset> LODESTONE_STYLE = style("lodestone");
@@ -39,7 +38,7 @@ public class ExplorerLocatorBarClient implements ClientModInitializer {
 	@SuppressWarnings("deprecation")
 	@Override
 	public void onInitializeClient() {
-		LOGGER.info("Initializing Locator Lodestones");
+		LOGGER.info("Initializing Locator Lodestones (Client)");
 		ConfigManager.initConfig(this::reset);
 		waypointTracker.init();
 		ClientPlayerSpawnNetworking.init();

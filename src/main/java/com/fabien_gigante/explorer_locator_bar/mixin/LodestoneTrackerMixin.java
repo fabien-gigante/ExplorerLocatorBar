@@ -1,6 +1,7 @@
 package com.fabien_gigante.explorer_locator_bar.mixin;
 
 import com.fabien_gigante.explorer_locator_bar.ILodestoneTrackerExt;
+import com.fabien_gigante.explorer_locator_bar.network.ByteBufCodecsExt;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
@@ -75,7 +76,7 @@ public abstract class LodestoneTrackerMixin implements ILodestoneTrackerExt {
         STREAM_CODEC = StreamCodec.composite(
             GlobalPos.STREAM_CODEC.apply(ByteBufCodecs::optional), LodestoneTracker::target,
             ByteBufCodecs.BOOL, LodestoneTracker::tracked,
-            ByteBufCodecs.LONG.apply(ByteBufCodecs::optional), d -> ((LodestoneTrackerMixin)(Object)d).seed,
+            ByteBufCodecs.LONG.apply(ByteBufCodecs::optional).apply(ByteBufCodecsExt::guarded), d -> ((LodestoneTrackerMixin)(Object)d).seed,
             LodestoneTrackerMixin::createWithSeed);
     }
 }
